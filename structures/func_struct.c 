@@ -1,1 +1,42 @@
-#
+
+#include <stdio.h>
+
+struct Student {
+    int id;
+    float marks;
+};
+
+// 1. Passing individual members
+void displayDetails(int id, float marks) {
+    printf("ID: %d\n", id);
+    printf("Marks: %.2f\n", marks);
+}
+
+// 2. Passing entire structure (by value)
+void displayStudent(struct Student s) {
+    printf("ID: %d\n", s.id);
+    printf("Marks: %.2f\n", s.marks);
+}
+
+// 3. Passing structure using pointer
+void updateMarks(struct Student *s) {
+    s->marks = 95.5;
+}
+
+int main(void) {
+
+    struct Student s1 = {101, 85.5};
+
+    printf("1. Individual Members:\n");
+    displayDetails(s1.id, s1.marks);
+
+    printf("\n2. Entire Structure:\n");
+    displayStudent(s1);
+
+    printf("\n3. Structure Pointer:\n");
+    updateMarks(&s1);
+
+    printf("Updated Marks: %.2f\n", s1.marks);
+
+    return 0;
+}
